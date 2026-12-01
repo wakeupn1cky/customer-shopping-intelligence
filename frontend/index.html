@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080b1b" />
+  <title>Customer Shopping Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient-grid"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a class="brand" href="#" aria-label="Customer Shopping Intelligence home">
+          <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 10h5l4.5 21h20l5-15H15" /><path d="M18 21h19M20 27h15" /><circle cx="20" cy="38" r="3"/><circle cx="34" cy="38" r="3"/><path d="M8 5h4" /></svg></span>
+          <span class="brand-name">Customer Shopping<br><b>Intelligence</b></span>
+        </a>
+        <button class="icon-button mobile-close" id="closeSidebar" aria-label="Close sidebar">×</button>
+      </div>
+
+      <button class="new-search" id="newSearch"><span>＋</span> New search</button>
+      <div class="history-heading"><span>YOUR SEARCHES</span><button id="clearHistory" title="Clear search history">Clear</button></div>
+      <div class="history-list" id="historyList">
+        <div class="history-empty">Your recent searches will appear here.</div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="profile-menu" id="profileMenu">
+          <button class="profile-button" id="profileButton">
+            <span class="avatar">JD</span>
+            <span class="profile-copy"><b>Jordan Davis</b><small>jordan@example.com</small></span>
+            <span class="profile-dots">•••</span>
+          </button>
+          <div class="profile-popover" id="profilePopover">
+            <button data-action="account">Account settings</button>
+            <button data-action="preferences">Preferences</button>
+            <button data-action="signout">Sign out</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="openSidebar" aria-label="Open sidebar">☰</button>
+        <div class="topbar-spacer"></div>
+        <button class="top-icon" id="motionToggle" title="Toggle background motion" aria-label="Toggle background motion">◌</button>
+        <button class="top-icon" id="themeToggle" title="Toggle appearance" aria-label="Toggle appearance">☼</button>
+        <button class="top-icon notification" title="Notifications" aria-label="Notifications">♧<i></i></button>
+      </header>
+
+      <section class="welcome" id="welcome">
+        <div class="hero-symbol"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M10 16h9l8 38h38l9-27H23" /><path d="M30 38h37M32 47h32" /><circle cx="33" cy="65" r="5"/><circle cx="60" cy="65" r="5"/><path d="M6 9h8" /></svg></div>
+        <p class="eyebrow">YOUR PERSONAL PRODUCT DISCOVERY ASSISTANT</p>
+        <h1>Customer Shopping <span>Intelligence</span></h1>
+        <p class="subtitle">Smarter searches. Better choices.</p>
+
+        <form class="search-form" id="searchForm">
+          <span class="search-icon">⌕</span>
+          <input id="searchInput" type="text" autocomplete="off" placeholder='Search products... e.g. "Best gaming laptops under ₹90,000"' aria-label="Search for products" />
+          <button type="submit" aria-label="Search">➜</button>
+        </form>
+        <div class="suggestions">
+          <button class="suggestion" data-query="Best gaming laptops under ₹90,000"><span class="suggestion-icon flame">✦</span>Gaming laptops under ₹90,000</button>
+          <button class="suggestion" data-query="Compare iPhone and Samsung phones"><span class="suggestion-icon phone">▯</span>Compare iPhone and Samsung</button>
+          <button class="suggestion" data-query="Best noise-cancelling headphones"><span class="suggestion-icon audio">◖</span>Best headphones</button>
+          <button class="suggestion" data-query="Best 4K TVs under ₹50,000"><span class="suggestion-icon display">▣</span>4K TVs under ₹50,000</button>
+        </div>
+        <div class="feature-strip">
+          <div class="feature"><span class="feature-icon">ϟ</span><b>AI-powered search</b><small>Understand what you need</small></div>
+          <div class="feature"><span class="feature-icon">⇄</span><b>Compare products</b><small>See the differences clearly</small></div>
+          <div class="feature"><span class="feature-icon">⌁</span><b>Smart recommendations</b><small>Discover better alternatives</small></div>
+          <div class="feature"><span class="feature-icon">◇</span><b>Retailer discovery</b><small>Explore trusted stores</small></div>
+        </div>
+        <p class="footnote">Product results will be powered by live search when the backend is connected.</p>
+      </section>
+
+      <section class="results-view hidden" id="resultsView">
+        <div class="results-header">
+          <div><p class="eyebrow">SEARCH WORKSPACE</p><h2 id="resultsTitle">Search results</h2><p class="results-subtitle">Your search is ready to be connected to the product discovery API.</p></div>
+          <button class="refine-button" id="refineSearch">＋ Refine search</button>
+        </div>
+        <div class="search-again">
+          <form class="search-form compact" id="resultsSearchForm">
+            <span class="search-icon">⌕</span>
+            <input id="resultsSearchInput" type="text" placeholder="Modify your product search..." aria-label="Modify search" />
+            <button type="submit" aria-label="Search">➜</button>
+          </form>
+        </div>
+        <div class="results-notice"><span class="notice-pulse"></span><div><b>Search interface preview</b><p>Connect your FastAPI backend to display verified products, prices, specifications and retailer links here.</p></div></div>
+        <div class="result-placeholder-grid">
+          <article class="placeholder-card"><div class="skeleton-image">▣</div><div class="skeleton-line wide"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div><span class="placeholder-tag">Product card preview</span></article>
+          <article class="placeholder-card"><div class="skeleton-image">▣</div><div class="skeleton-line wide"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div><span class="placeholder-tag">Product card preview</span></article>
+          <article class="placeholder-card"><div class="skeleton-image">▣</div><div class="skeleton-line wide"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div><span class="placeholder-tag">Product card preview</span></article>
+        </div>
+      </section>
+
+      <footer class="main-footer"><span>CSI <i>•</i> Customer Shopping Intelligence</span><span>Discover with clarity.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
